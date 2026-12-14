@@ -24,8 +24,7 @@ def test_error_types() -> None:
             print(f"Caught FileNotFoundError: {e}")
         except TypeError as e:
             print(f"Caught TypeError: {e}")
-        else:
-            print("Operation Completed successfully", end="\n\n")
+        print("Operation Completed successfully", end="\n\n")
         i += 1
 
 
