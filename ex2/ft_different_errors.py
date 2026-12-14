@@ -4,8 +4,10 @@ def garden_operations(operation_number: int) -> None:
         1: lambda: 10 / 0,
         2: lambda: open("/non/existent/file"),
         3: lambda: "aziz" + 18,
-        4: lambda: 1 + 1
+        4: lambda: 1 + 1 and print("Operation completed successfully", end="\n\n"),
     }
+    if (operation_number > 4 or operation_number < 0):
+        return
     print(f"Testing operation {operation_number}...")
     errors[operation_number]()
 
@@ -24,7 +26,6 @@ def test_error_types() -> None:
             print(f"Caught FileNotFoundError: {e}")
         except TypeError as e:
             print(f"Caught TypeError: {e}")
-        print("Operation Completed successfully", end="\n\n")
         i += 1
 
 
